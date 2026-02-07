@@ -50,6 +50,12 @@ export const PersistenceTools = () => {
         }
     };
 
+    const handleReset = () => {
+        if (window.confirm("Are you sure you want to reset the character sheet? This cannot be undone.")) {
+            dispatch({ type: 'RESET_DATA' });
+        }
+    };
+
     const copyToClipboard = () => {
         navigator.clipboard.writeText(dataString);
     };
@@ -62,6 +68,9 @@ export const PersistenceTools = () => {
                 </button>
                 <button className="btn btn-outline-secondary" onClick={openImport}>
                     Import Character
+                </button>
+                <button className="btn btn-outline-danger" onClick={handleReset}>
+                    Reset Sheet
                 </button>
             </div>
 

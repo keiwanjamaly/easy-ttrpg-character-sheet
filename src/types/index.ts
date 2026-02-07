@@ -37,6 +37,7 @@ export class CharacterSheet {
 
 export type RootAction =
   | { type: 'IMPORT_DATA', payload: CharacterSheet }
+  | { type: 'RESET_DATA' }
   | InvestigatorInfoAction
   | CharacteristicsAction
   | StatsAction
@@ -49,6 +50,9 @@ export type RootAction =
 export function rootReducer(state: CharacterSheet, action: RootAction): CharacterSheet {
   if (action.type === 'IMPORT_DATA') {
     return action.payload;
+  }
+  if (action.type === 'RESET_DATA') {
+    return new CharacterSheet();
   }
   return {
     ...state,
