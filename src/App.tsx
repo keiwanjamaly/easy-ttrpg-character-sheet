@@ -1,6 +1,7 @@
 import { useStore } from './useStore';
 import './App.css';
 import { InvestigatorInfoSection } from './components/InvestigatorInfoSection';
+import { CharacteristicsSection } from './components/CharacteristicsSection';
 
 function App() {
   const { state, dispatch } = useStore();
@@ -13,6 +14,7 @@ function App() {
       </header>
 
       <InvestigatorInfoSection info={state.info} dispatch={dispatch} />
+      <CharacteristicsSection characteristics={state.characteristics} dispatch={dispatch} />
 
     </div>
   );

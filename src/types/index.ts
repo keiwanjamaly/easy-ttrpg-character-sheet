@@ -4,22 +4,9 @@ import { InvestigatorInfo, type InvestigatorInfoAction, investigatorInfoReducer 
 export { InvestigatorInfo, investigatorInfoReducer } from './investigator';
 export type { InvestigatorInfoAction } from './investigator';
 
-export class Characteristic {
-  value: number = 0;
-  // Derived values (half/fifth) can be calculated on the fly or added as getters if needed logic exists
-}
-
-export class Characteristics {
-  STR = new Characteristic(); // Strength
-  CON = new Characteristic(); // Constitution
-  SIZ = new Characteristic(); // Size
-  DEX = new Characteristic(); // Dexterity
-  APP = new Characteristic(); // Appearance
-  INT = new Characteristic(); // Intelligence (Idea)
-  POW = new Characteristic(); // Power
-  EDU = new Characteristic(); // Education (Know)
-  MOV: number = 8;            // Movement Rate default
-}
+import { Characteristic, Characteristics, type CharacteristicName, type CharacteristicsAction, characteristicsReducer } from './characteristics';
+export { Characteristic, Characteristics, characteristicReducer, characteristicsReducer } from './characteristics';
+export type { CharacteristicAction, CharacteristicName, CharacteristicsAction } from './characteristics';
 
 export class StatusPoints {
   current: number = 0;
@@ -116,11 +103,12 @@ export class CharacterSheet {
   gearAndCash = new GearAndCash();
 }
 
-export type RootAction = InvestigatorInfoAction;
+export type RootAction = InvestigatorInfoAction | CharacteristicsAction;
 
 export function rootReducer(state: CharacterSheet, action: RootAction): CharacterSheet {
   return {
     ...state,
-    info: investigatorInfoReducer(state.info, action),
+    info: investigatorInfoReducer(state.info, action as InvestigatorInfoAction),
+    characteristics: characteristicsReducer(state.characteristics, action as CharacteristicsAction),
   };
 }
