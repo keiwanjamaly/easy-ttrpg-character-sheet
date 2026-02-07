@@ -1,12 +1,14 @@
-import { ChangeEvent } from 'react';
+import type { Dispatch } from 'react';
 import { InvestigatorInfo } from '../types';
+import type { RootAction } from '../types';
 
 interface InvestigatorInfoSectionProps {
     info: InvestigatorInfo;
-    onChange: (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;
+    dispatch: Dispatch<RootAction>;
 }
 
-export function InvestigatorInfoSection({ info, onChange }: InvestigatorInfoSectionProps) {
+export function InvestigatorInfoSection({ info, dispatch }: InvestigatorInfoSectionProps) {
+
     return (
         <div className="card mb-4 shadow-sm">
             <div className="card-header bg-dark text-white">
@@ -22,7 +24,7 @@ export function InvestigatorInfoSection({ info, onChange }: InvestigatorInfoSect
                             id="name"
                             name="name"
                             value={info.name}
-                            onChange={onChange}
+                            onChange={(e) => dispatch({ type: 'UPDATE_NAME', value: e.target.value })}
                             placeholder="Investigator Name"
                         />
                     </div>
@@ -34,7 +36,7 @@ export function InvestigatorInfoSection({ info, onChange }: InvestigatorInfoSect
                             id="playerName"
                             name="playerName"
                             value={info.playerName}
-                            onChange={onChange}
+                            onChange={(e) => dispatch({ type: 'UPDATE_PLAYER_NAME', value: e.target.value })}
                             placeholder="Player Name"
                         />
                     </div>
@@ -46,7 +48,7 @@ export function InvestigatorInfoSection({ info, onChange }: InvestigatorInfoSect
                             id="occupation"
                             name="occupation"
                             value={info.occupation}
-                            onChange={onChange}
+                            onChange={(e) => dispatch({ type: 'UPDATE_OCCUPATION', value: e.target.value })}
                             placeholder="Occupation"
                         />
                     </div>
@@ -58,7 +60,7 @@ export function InvestigatorInfoSection({ info, onChange }: InvestigatorInfoSect
                             id="age"
                             name="age"
                             value={info.age}
-                            onChange={onChange}
+                            onChange={(e) => dispatch({ type: 'UPDATE_AGE', value: parseInt(e.target.value) || 0 })}
                         />
                     </div>
                     <div className="col-md-4 col-lg-3">
@@ -69,7 +71,7 @@ export function InvestigatorInfoSection({ info, onChange }: InvestigatorInfoSect
                             id="sex"
                             name="sex"
                             value={info.sex}
-                            onChange={onChange}
+                            onChange={(e) => dispatch({ type: 'UPDATE_SEX', value: e.target.value })}
                             placeholder="Sex"
                         />
                     </div>
@@ -81,7 +83,7 @@ export function InvestigatorInfoSection({ info, onChange }: InvestigatorInfoSect
                             id="residence"
                             name="residence"
                             value={info.residence}
-                            onChange={onChange}
+                            onChange={(e) => dispatch({ type: 'UPDATE_RESIDENCE', value: e.target.value })}
                             placeholder="Residence"
                         />
                     </div>
@@ -93,7 +95,7 @@ export function InvestigatorInfoSection({ info, onChange }: InvestigatorInfoSect
                             id="birthplace"
                             name="birthplace"
                             value={info.birthplace}
-                            onChange={onChange}
+                            onChange={(e) => dispatch({ type: 'UPDATE_BIRTHPLACE', value: e.target.value })}
                             placeholder="Birthplace"
                         />
                     </div>

@@ -1,15 +1,8 @@
 // Data Classes for Call of Cthulhu 7th Ed
 
-export class InvestigatorInfo {
-  name: string = "";
-  playerName: string = "";
-  occupation: string = "";
-  age: number = 20;
-  sex: string = "";
-  residence: string = "";
-  birthplace: string = "";
-  portraitUrl?: string; // Optional field remains undefined by default
-}
+import { InvestigatorInfo, type InvestigatorInfoAction, investigatorInfoReducer } from './investigator';
+export { InvestigatorInfo, investigatorInfoReducer } from './investigator';
+export type { InvestigatorInfoAction } from './investigator';
 
 export class Characteristic {
   value: number = 0;
@@ -63,16 +56,16 @@ export class Skill {
 }
 
 // Common skills in CoC 7th Ed
-export type SkillName = 
-  | "Accounting" | "Anthropology" | "Appraise" | "Archaeology" | "Art/Craft" 
-  | "Charm" | "Climb" | "Computer Use" | "Credit Rating" | "Cthulhu Mythos" 
-  | "Disguise" | "Dodge" | "Drive Auto" | "Electrical Repair" | "Fast Talk" 
-  | "Fighting (Brawl)" | "Firearms (Handgun)" | "Firearms (Rifle/Shotgun)" 
-  | "First Aid" | "History" | "Intimidate" | "Jump" | "Language (Own)" 
-  | "Language (Other)" | "Law" | "Library Use" | "Listen" | "Locksmith" 
-  | "Mechanical Repair" | "Medicine" | "Natural World" | "Navigate" 
-  | "Occult" | "Op. Hvy. Machine" | "Persuade" | "Pilot" | "Psychoanalysis" 
-  | "Psychology" | "Ride" | "Science" | "Sleight of Hand" | "Spot Hidden" 
+export type SkillName =
+  | "Accounting" | "Anthropology" | "Appraise" | "Archaeology" | "Art/Craft"
+  | "Charm" | "Climb" | "Computer Use" | "Credit Rating" | "Cthulhu Mythos"
+  | "Disguise" | "Dodge" | "Drive Auto" | "Electrical Repair" | "Fast Talk"
+  | "Fighting (Brawl)" | "Firearms (Handgun)" | "Firearms (Rifle/Shotgun)"
+  | "First Aid" | "History" | "Intimidate" | "Jump" | "Language (Own)"
+  | "Language (Other)" | "Law" | "Library Use" | "Listen" | "Locksmith"
+  | "Mechanical Repair" | "Medicine" | "Natural World" | "Navigate"
+  | "Occult" | "Op. Hvy. Machine" | "Persuade" | "Pilot" | "Psychoanalysis"
+  | "Psychology" | "Ride" | "Science" | "Sleight of Hand" | "Spot Hidden"
   | "Stealth" | "Survival" | "Swim" | "Throw" | "Track";
 
 export class Weapon {
@@ -116,9 +109,18 @@ export class CharacterSheet {
   info = new InvestigatorInfo();
   characteristics = new Characteristics();
   stats = new Stats();
-  skills: Skill[] = []; 
+  skills: Skill[] = [];
   combat = new Combat();
   weapons: Weapon[] = [];
   backstory = new Backstory();
   gearAndCash = new GearAndCash();
+}
+
+export type RootAction = InvestigatorInfoAction;
+
+export function rootReducer(state: CharacterSheet, action: RootAction): CharacterSheet {
+  return {
+    ...state,
+    info: investigatorInfoReducer(state.info, action),
+  };
 }
