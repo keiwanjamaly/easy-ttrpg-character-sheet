@@ -4,14 +4,14 @@ import { InvestigatorInfo, type InvestigatorInfoAction, investigatorInfoReducer 
 export { InvestigatorInfo, investigatorInfoReducer } from './investigator';
 export type { InvestigatorInfoAction } from './investigator';
 
-import { Characteristic, Characteristics, type CharacteristicName, type CharacteristicsAction, characteristicsReducer } from './characteristics';
+import { Characteristics, type CharacteristicsAction, characteristicsReducer } from './characteristics';
 export { Characteristic, Characteristics, characteristicReducer, characteristicsReducer } from './characteristics';
 export type { CharacteristicAction, CharacteristicName, CharacteristicsAction } from './characteristics';
 
-import { Stats, StatusPoints, Sanity, type StatsAction, statsReducer } from './stats';
+import { Stats, type StatsAction, statsReducer } from './stats';
 export * from './stats';
 
-import { Skill, type SkillName, type SkillsAction, skillsReducer } from './skills';
+import { Skill, type SkillsAction, skillsReducer } from './skills';
 export * from './skills';
 
 import { Combat, Weapon, type CombatAction, type WeaponsAction, combatReducer, weaponsReducer } from './combat';
@@ -35,8 +35,9 @@ export class CharacterSheet {
   gearAndCash = new GearAndCash();
 }
 
-export type RootAction = 
-  | InvestigatorInfoAction 
+export type RootAction =
+  | { type: 'IMPORT_DATA', payload: CharacterSheet }
+  | InvestigatorInfoAction
   | CharacteristicsAction
   | StatsAction
   | SkillsAction
@@ -46,6 +47,9 @@ export type RootAction =
   | GearAndCashAction;
 
 export function rootReducer(state: CharacterSheet, action: RootAction): CharacterSheet {
+  if (action.type === 'IMPORT_DATA') {
+    return action.payload;
+  }
   return {
     ...state,
     info: investigatorInfoReducer(state.info, action as InvestigatorInfoAction),
