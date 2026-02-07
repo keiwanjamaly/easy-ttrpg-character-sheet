@@ -8,88 +8,20 @@ import { Characteristic, Characteristics, type CharacteristicName, type Characte
 export { Characteristic, Characteristics, characteristicReducer, characteristicsReducer } from './characteristics';
 export type { CharacteristicAction, CharacteristicName, CharacteristicsAction } from './characteristics';
 
-export class StatusPoints {
-  current: number = 0;
-  max: number = 0;
-}
+import { Stats, StatusPoints, Sanity, type StatsAction, statsReducer } from './stats';
+export * from './stats';
 
-export class Sanity {
-  current: number = 0;
-  max: number = 99;      // 99 - Cthulhu Mythos
-  start: number = 0;     // Typically equals POW
-  tempInsane: boolean = false;
-  indefInsane: boolean = false;
-}
+import { Skill, type SkillName, type SkillsAction, skillsReducer } from './skills';
+export * from './skills';
 
-export class Stats {
-  hitPoints = new StatusPoints();
-  magicPoints = new StatusPoints();
-  sanity = new Sanity();
-  luck: number = 0;
-}
+import { Combat, Weapon, type CombatAction, type WeaponsAction, combatReducer, weaponsReducer } from './combat';
+export * from './combat';
 
-export class Skill {
-  name: string = "";
-  baseValue: number = 0;
-  value: number = 0;
-  checked: boolean = false;
-  isOccupation: boolean = false;
+import { Backstory, type BackstoryAction, backstoryReducer } from './backstory';
+export * from './backstory';
 
-  constructor(name: string = "", baseValue: number = 0) {
-    this.name = name;
-    this.baseValue = baseValue;
-    this.value = baseValue; // Default current value to base
-  }
-}
-
-// Common skills in CoC 7th Ed
-export type SkillName =
-  | "Accounting" | "Anthropology" | "Appraise" | "Archaeology" | "Art/Craft"
-  | "Charm" | "Climb" | "Computer Use" | "Credit Rating" | "Cthulhu Mythos"
-  | "Disguise" | "Dodge" | "Drive Auto" | "Electrical Repair" | "Fast Talk"
-  | "Fighting (Brawl)" | "Firearms (Handgun)" | "Firearms (Rifle/Shotgun)"
-  | "First Aid" | "History" | "Intimidate" | "Jump" | "Language (Own)"
-  | "Language (Other)" | "Law" | "Library Use" | "Listen" | "Locksmith"
-  | "Mechanical Repair" | "Medicine" | "Natural World" | "Navigate"
-  | "Occult" | "Op. Hvy. Machine" | "Persuade" | "Pilot" | "Psychoanalysis"
-  | "Psychology" | "Ride" | "Science" | "Sleight of Hand" | "Spot Hidden"
-  | "Stealth" | "Survival" | "Swim" | "Throw" | "Track";
-
-export class Weapon {
-  name: string = "";
-  skillName: string = "Fighting (Brawl)";
-  damage: string = "1d3";
-  range?: string;
-  attacksPerRound: number = 1;
-  ammo: number = 0;
-  malfunction: number = 100;
-}
-
-export class Combat {
-  damageBonus: string = "0";
-  build: number = 0;
-  dodge: number = 0;
-}
-
-export class Backstory {
-  personalDescription: string = "";
-  ideologyBeliefs: string = "";
-  significantPeople: string = "";
-  meaningfulLocations: string = "";
-  treasuredPossessions: string = "";
-  traits: string = "";
-  injuriesScars: string = "";
-  phobiasManias: string = "";
-  arcaneTomesSpellsArtifacts: string = "";
-  encountersWithStrangeEntities: string = "";
-}
-
-export class GearAndCash {
-  gear: string[] = [];
-  spendingLevel: string = "";
-  cash: string = "";
-  assets: string = "";
-}
+import { GearAndCash, type GearAndCashAction, gearAndCashReducer } from './gear';
+export * from './gear';
 
 export class CharacterSheet {
   id: string = crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(); // Auto-generate ID
@@ -103,12 +35,26 @@ export class CharacterSheet {
   gearAndCash = new GearAndCash();
 }
 
-export type RootAction = InvestigatorInfoAction | CharacteristicsAction;
+export type RootAction = 
+  | InvestigatorInfoAction 
+  | CharacteristicsAction
+  | StatsAction
+  | SkillsAction
+  | CombatAction
+  | WeaponsAction
+  | BackstoryAction
+  | GearAndCashAction;
 
 export function rootReducer(state: CharacterSheet, action: RootAction): CharacterSheet {
   return {
     ...state,
     info: investigatorInfoReducer(state.info, action as InvestigatorInfoAction),
     characteristics: characteristicsReducer(state.characteristics, action as CharacteristicsAction),
+    stats: statsReducer(state.stats, action as StatsAction),
+    skills: skillsReducer(state.skills, action as SkillsAction),
+    combat: combatReducer(state.combat, action as CombatAction),
+    weapons: weaponsReducer(state.weapons, action as WeaponsAction),
+    backstory: backstoryReducer(state.backstory, action as BackstoryAction),
+    gearAndCash: gearAndCashReducer(state.gearAndCash, action as GearAndCashAction),
   };
 }
