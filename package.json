@@ -10,8 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "base32768": "^5.0.0",
     "bootstrap": "^5.3.8",
-    "lz-string": "^1.5.0",
+    "brotli-wasm": "^3.0.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

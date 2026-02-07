@@ -6,7 +6,7 @@ A digital character sheet for **Call of Cthulhu 7th Edition**, built with React,
 
 - **Call of Cthulhu 7e Support**: Native fields for Characteristics, Stats (HP, MP, Luck, Sanity), Skills, Combat, and Backstory.
 - **Data Persistence**: 
-  - Save and load your character data using a compressed text string (via `lz-string`).
+  - Save and load your character data using a highly compressed text string (via Brotli + Base32768).
   - Perfect for backing up characters or moving them between devices.
 - **Smart Tracking**: 
   - Visual Number Grids for Sanity and Magic Points.
