@@ -1,35 +1,38 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState, ChangeEvent } from 'react';
+import './App.css';
+import { CharacterSheet, InvestigatorInfo } from './types';
+import { InvestigatorInfoSection } from './components/InvestigatorInfoSection';
 
 function App() {
-  const [count, setCount] = useState(0)
+  // Create an instance of the CharacterSheet
+  const [sheet, setSheet] = useState(() => new CharacterSheet());
+
+  const handleInfoChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value, type } = e.target;
+
+    setSheet(prev => {
+      const nextSheet = Object.assign(new CharacterSheet(), prev);
+      const nextInfo = Object.assign(new InvestigatorInfo(), prev.info);
+
+      (nextInfo as any)[name] = type === 'number' ? parseInt(value) || 0 : value;
+
+      nextSheet.info = nextInfo;
+      return nextSheet;
+    });
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="container my-4">
+      <header className="mb-4 text-center">
+        <h1 className="display-4">Call of Cthulhu</h1>
+        <p className="lead">7th Edition Character Sheet</p>
+      </header>
+
+      <InvestigatorInfoSection info={sheet.info} onChange={handleInfoChange} />
+
+    </div>
+  );
 }
 
-export default App
+export default App;
+
