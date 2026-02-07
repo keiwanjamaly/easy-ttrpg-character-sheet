@@ -1,4 +1,5 @@
-import type { Dispatch } from 'react';
+import { type Dispatch, useEffect, useRef } from 'react';
+import { Tooltip } from 'bootstrap';
 import { Characteristics } from '../types';
 import type { RootAction } from '../types';
 
@@ -8,15 +9,35 @@ interface CharacteristicsSectionProps {
 }
 
 export function CharacteristicsSection({ characteristics, dispatch }: CharacteristicsSectionProps) {
+    const sectionRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (sectionRef.current) {
+            const tooltipTriggerList = Array.from(sectionRef.current.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            const tooltipList = tooltipTriggerList.map(item => new Tooltip(item));
+
+            return () => {
+                tooltipList.forEach(t => t.dispose());
+            };
+        }
+    }, []);
+
     return (
-        <div className="card mb-4 shadow-sm">
+        <div ref={sectionRef} className="card mb-4 shadow-sm">
             <div className="card-header bg-dark text-white">
                 <h2 className="h5 mb-0">Characteristics</h2>
             </div>
             <div className="card-body">
                 <div className="row g-3">
                     <div className="col-6 col-md-4 col-lg-3">
-                        <label htmlFor="str" className="form-label fw-bold">STR (Strength)</label>
+                        <label
+                            htmlFor="str"
+                            className="form-label fw-bold"
+                            data-bs-toggle="tooltip"
+                            title="Strength"
+                        >
+                            STR
+                        </label>
                         <input
                             type="number"
                             className="form-control"
@@ -27,7 +48,14 @@ export function CharacteristicsSection({ characteristics, dispatch }: Characteri
                         />
                     </div>
                     <div className="col-6 col-md-4 col-lg-3">
-                        <label htmlFor="con" className="form-label fw-bold">CON (Constitution)</label>
+                        <label
+                            htmlFor="con"
+                            className="form-label fw-bold"
+                            data-bs-toggle="tooltip"
+                            title="Constitution"
+                        >
+                            CON
+                        </label>
                         <input
                             type="number"
                             className="form-control"
@@ -38,7 +66,14 @@ export function CharacteristicsSection({ characteristics, dispatch }: Characteri
                         />
                     </div>
                     <div className="col-6 col-md-4 col-lg-3">
-                        <label htmlFor="siz" className="form-label fw-bold">SIZ (Size)</label>
+                        <label
+                            htmlFor="siz"
+                            className="form-label fw-bold"
+                            data-bs-toggle="tooltip"
+                            title="Size"
+                        >
+                            SIZ
+                        </label>
                         <input
                             type="number"
                             className="form-control"
@@ -49,7 +84,14 @@ export function CharacteristicsSection({ characteristics, dispatch }: Characteri
                         />
                     </div>
                     <div className="col-6 col-md-4 col-lg-3">
-                        <label htmlFor="dex" className="form-label fw-bold">DEX (Dexterity)</label>
+                        <label
+                            htmlFor="dex"
+                            className="form-label fw-bold"
+                            data-bs-toggle="tooltip"
+                            title="Dexterity"
+                        >
+                            DEX
+                        </label>
                         <input
                             type="number"
                             className="form-control"
@@ -60,7 +102,14 @@ export function CharacteristicsSection({ characteristics, dispatch }: Characteri
                         />
                     </div>
                     <div className="col-6 col-md-4 col-lg-3">
-                        <label htmlFor="app" className="form-label fw-bold">APP (Appearance)</label>
+                        <label
+                            htmlFor="app"
+                            className="form-label fw-bold"
+                            data-bs-toggle="tooltip"
+                            title="Appearance"
+                        >
+                            APP
+                        </label>
                         <input
                             type="number"
                             className="form-control"
@@ -71,7 +120,14 @@ export function CharacteristicsSection({ characteristics, dispatch }: Characteri
                         />
                     </div>
                     <div className="col-6 col-md-4 col-lg-3">
-                        <label htmlFor="int" className="form-label fw-bold">INT (Intelligence)</label>
+                        <label
+                            htmlFor="int"
+                            className="form-label fw-bold"
+                            data-bs-toggle="tooltip"
+                            title="Intelligence"
+                        >
+                            INT
+                        </label>
                         <input
                             type="number"
                             className="form-control"
@@ -82,7 +138,14 @@ export function CharacteristicsSection({ characteristics, dispatch }: Characteri
                         />
                     </div>
                     <div className="col-6 col-md-4 col-lg-3">
-                        <label htmlFor="pow" className="form-label fw-bold">POW (Power)</label>
+                        <label
+                            htmlFor="pow"
+                            className="form-label fw-bold"
+                            data-bs-toggle="tooltip"
+                            title="Power"
+                        >
+                            POW
+                        </label>
                         <input
                             type="number"
                             className="form-control"
@@ -93,7 +156,14 @@ export function CharacteristicsSection({ characteristics, dispatch }: Characteri
                         />
                     </div>
                     <div className="col-6 col-md-4 col-lg-3">
-                        <label htmlFor="edu" className="form-label fw-bold">EDU (Education)</label>
+                        <label
+                            htmlFor="edu"
+                            className="form-label fw-bold"
+                            data-bs-toggle="tooltip"
+                            title="Education"
+                        >
+                            EDU
+                        </label>
                         <input
                             type="number"
                             className="form-control"
@@ -104,7 +174,14 @@ export function CharacteristicsSection({ characteristics, dispatch }: Characteri
                         />
                     </div>
                     <div className="col-6 col-md-4 col-lg-3">
-                        <label htmlFor="mov" className="form-label fw-bold">MOV (Movement Rate)</label>
+                        <label
+                            htmlFor="mov"
+                            className="form-label fw-bold"
+                            data-bs-toggle="tooltip"
+                            title="Movement Rate"
+                        >
+                            MOV
+                        </label>
                         <input
                             type="number"
                             className="form-control"

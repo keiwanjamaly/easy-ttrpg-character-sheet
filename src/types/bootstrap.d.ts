@@ -1,0 +1,15 @@
+declare module 'bootstrap' {
+    export class Tooltip {
+        constructor(element: Element | string, options?: any);
+        show(): void;
+        hide(): void;
+        toggle(): void;
+        dispose(): void;
+        enable(): void;
+        disable(): void;
+        toggleEnabled(): void;
+        update(): void;
+        static getInstance(element: Element): Tooltip | null;
+        static getOrCreateInstance(element: Element): Tooltip;
+    }
+}
