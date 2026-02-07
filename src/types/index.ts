@@ -11,7 +11,7 @@ export type { CharacteristicAction, CharacteristicName, CharacteristicsAction } 
 import { Stats, type StatsAction, statsReducer } from './stats';
 export * from './stats';
 
-import { Skill, type SkillsAction, skillsReducer } from './skills';
+import { Skill, type SkillsAction, skillsReducer, createDefaultSkills } from './skills';
 export * from './skills';
 
 import { Combat, Weapon, type CombatAction, type WeaponsAction, combatReducer, weaponsReducer } from './combat';
@@ -28,7 +28,7 @@ export class CharacterSheet {
   info = new InvestigatorInfo();
   characteristics = new Characteristics();
   stats = new Stats();
-  skills: Skill[] = [];
+  skills: Skill[] = createDefaultSkills();
   combat = new Combat();
   weapons: Weapon[] = [];
   backstory = new Backstory();
