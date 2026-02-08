@@ -13,10 +13,12 @@ A digital character sheet for **Call of Cthulhu 7th Edition**, built with React,
   - Skill development checkboxes.
   - Automated calculation of half and fifth values for characteristics.
 - **Responsive Design**: Built with Bootstrap 5 to ensure usability on both desktop and mobile screens.
+- **Desktop Application**: Available as a native desktop app for Windows, macOS, and Linux via Electron.
 
 ## Tech Stack
 
 - **Frontend**: React 19 + TypeScript
+- **Desktop Integration**: Electron + Vite Plugin Electron
 - **Build Tool**: Vite
 - **Styling**: Bootstrap 5
 - **State Management**: React Context + Hooks (`useReducer`)
@@ -49,15 +51,25 @@ A digital character sheet for **Call of Cthulhu 7th Edition**, built with React,
    npm run dev
    ```
 
-   Open http://localhost:5173 to view the app.
+   This will start the Vite development server and launch the Electron desktop application window.
 
 4. **Build for production**
 
-   To create a production build in the `dist` folder:
+   To create a production build for the web and your current OS:
 
    ```bash
    npm run build
    ```
+
+   The web build will be in `dist/` and the desktop installer/executable in `dist/`.
+
+### Building for Desktop
+
+You can build the desktop application for specific platforms using the following commands:
+
+- **Windows**: `npm run build:win`
+- **macOS**: `npm run build:mac`
+- **Linux**: `npm run build:linux`
 
 ## License
 
