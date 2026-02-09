@@ -1,5 +1,10 @@
 # Easy TTRPG Character Sheet
 
+[![Deploy Web App](https://github.com/keiwanjamaly/easy-ttrpg-character-sheet/actions/workflows/web.yml/badge.svg)](https://github.com/keiwanjamaly/easy-ttrpg-character-sheet/actions/workflows/web.yml)
+[![Build & Release Electron](https://github.com/keiwanjamaly/easy-ttrpg-character-sheet/actions/workflows/electron.yml/badge.svg)](https://github.com/keiwanjamaly/easy-ttrpg-character-sheet/actions/workflows/electron.yml)
+
+[**Live Demo (Web Version)**](https://keiwanjamaly.github.io/easy-ttrpg-character-sheet/) | [**Download Desktop App**](https://github.com/keiwanjamaly/easy-ttrpg-character-sheet/releases)
+
 A digital character sheet for **Call of Cthulhu 7th Edition**, built with React, TypeScript, and Bootstrap. This application provides a modern, responsive, and persistent interface for managing your investigator's stats, skills, and gear seamlessly during play.
 
 ## Features

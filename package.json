@@ -6,6 +6,11 @@
   "main": "dist-electron/main.js",
   "description": "An easy to use TTRPG Character Sheet",
   "build": {
+    "appId": "com.easy-ttrpg.app",
+    "productName": "Easy TTRPG Character Sheet",
+    "publish": [
+      "github"
+    ],
     "files": [
       "dist",
       "dist-electron"
@@ -22,6 +27,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "build:web": "tsc -b && vite build",
     "build": "tsc -b && vite build && electron-builder",
     "build:win": "npm run build -- --win",
     "build:mac": "npm run build -- --mac",
